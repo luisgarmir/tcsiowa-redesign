@@ -129,26 +129,34 @@
 
 <main id="main">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <img class="hero-bg" src="/tcsiowa-redesign/assets/images/photos/hero-machining-v2.jpg" alt="" aria-hidden="true">
-    <div class="container hero-inner">
-      <h1>Precision engineered.<br>Built to perform.</h1>
-      <p class="lede">Advanced engineering and integrated precision manufacturing for complex components and assemblies — from Rock Valley, Iowa, since 1947.</p>
-      <div class="hero-ctas">
-        <a class="btn btn-primary btn-lg" href="/tcsiowa-redesign/request-a-quote/">Request a Quote</a>
-        <a class="btn btn-outline btn-lg" href="/tcsiowa-redesign/capabilities/">Explore Our Capabilities</a>
-      </div>
-      <div class="credibility-line">
-        <span>Engineering</span><span>·</span><span>Precision Machining</span><span>·</span><span>Integrated Manufacturing</span><span>·</span><span>Quality</span>
-      </div>
-    </div>
-  </section>
+  <!-- Fixed backdrop for the frosted-glass Capability Overview section below.
+       Scrubs through the frame sequence (driven by scroll-video.js) as that
+       section scrolls by — one simple scroll-through, no pinning. Sits
+       behind everything (z-index:0, first in DOM); every other section is
+       opaque and covers it — only the section marked .section--glass is
+       deliberately translucent, so this shows through, blurred, there. -->
+  <canvas class="fixed-video-bg" aria-hidden="true"></canvas>
 
-  <!-- ============ CAPABILITY OVERVIEW ============ -->
-  <section class="section" id="capabilities">
+  <!-- ============ CAPABILITY OVERVIEW (hero copy + frosted glass over fixed video) ============ -->
+  <!-- Frame sequence sourced from a free-license Pexels video (CNC lathe
+       turning steel) and decoded to JPEG frames at build time so the
+       "video" can be scrubbed by scroll position via <canvas>, with no
+       autoplaying <video> element and no huge file to download upfront. -->
+  <section class="section section--glass" id="capabilities" data-frame-count="98">
     <div class="container">
-      <div class="reveal" style="max-width:680px">
+      <div class="reveal hero-copy" style="max-width:820px">
+        <h1>Precision engineered.<br>Built to perform.</h1>
+        <p class="lede">Advanced engineering and integrated precision manufacturing for complex components and assemblies — from Rock Valley, Iowa, since 1947.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary btn-lg" href="/tcsiowa-redesign/request-a-quote/">Request a Quote</a>
+          <a class="btn btn-outline btn-lg" href="/tcsiowa-redesign/capabilities/">Explore Our Capabilities</a>
+        </div>
+        <div class="credibility-line">
+          <span>Engineering</span><span>·</span><span>Precision Machining</span><span>·</span><span>Integrated Manufacturing</span><span>·</span><span>Quality</span>
+        </div>
+      </div>
+
+      <div class="reveal glass-panel" style="max-width:680px;margin-top:var(--sp-8)">
         <span class="eyebrow">Capabilities</span>
         <h2>More capability. More control.</h2>
         <p class="lede">TCS runs more than 32 manufacturing processes fully integrated in one Rock Valley facility — so complex parts are completed under one roof instead of shipped between outside suppliers.</p>
@@ -174,7 +182,7 @@
           <p>Precision deep-bore drilling for shafts, spindles, and long-length components.</p>
         </a>
         <a class="cap-card reveal" href="/tcsiowa-redesign/capabilities/heat-treating/">
-          <img class="cap-card-img" src="/tcsiowa-redesign/assets/images/photos/cnc-machine-detail.jpg" alt="" loading="lazy" decoding="async">
+          <img class="cap-card-img" src="/tcsiowa-redesign/assets/images/photos/heat-treating-furnace.jpg" alt="" loading="lazy" decoding="async">
           <span class="num">04</span>
           <h3>Heat Treating</h3>
           <p>In-house heat treating, carburizing, annealing and tempering to engineer material performance.</p>
@@ -403,5 +411,6 @@
 </footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="/tcsiowa-redesign/assets/js/main.js"></script>
+<script src="/tcsiowa-redesign/assets/js/scroll-video.js"></script>
 </body>
 </html>
