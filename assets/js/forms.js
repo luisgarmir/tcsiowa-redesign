@@ -10,7 +10,8 @@
   "use strict";
 
   // Paste the web app URL from Deploy > Manage deployments here.
-  var ENDPOINT = "PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+  // TEST deployment (luisgarmir98@gmail.com). Replace with the TCS account's URL at launch.
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyZKdfABi7CssxAzop_yaRLYhDkN7HiHkkRepsx_hFATrqDRTf28AwTsP2Kh9mIyLuX/exec";
 
   var MAX_FILES = 5;
   var MAX_TOTAL_MB = 15; // keep in step with CONFIG.MAX_TOTAL_MB in Code.gs
