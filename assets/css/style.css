@@ -513,3 +513,7 @@ ul,ol{color:var(--ink-soft)}
 .skip-link:focus{left:var(--sp-4);top:var(--sp-4)}
 
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Buyer questions */
+.faq-grid h3{font-size:1.15rem;line-height:1.3;margin-bottom:var(--sp-2)}
+.faq-grid p{margin-bottom:0}
