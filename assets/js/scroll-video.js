@@ -21,6 +21,8 @@
   var ctx = canvas.getContext("2d");
   var frameCount = parseInt(capsSection.getAttribute("data-frame-count"), 10) || 1;
   var basePath = "/tcsiowa-redesign/assets/images/cnc-scrub/frame-";
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  var STEP = (saveData || window.matchMedia("(max-width: 767px)").matches) ? 2 : 1;
   var frames = new Array(frameCount);
   var loaded = new Array(frameCount).fill(false);
   var lastDrawn = -1;
@@ -105,8 +107,9 @@
   function update() {
     ticking = false;
     var idx = Math.min(frameCount - 1, Math.round(progress() * (frameCount - 1)));
+    idx = Math.min(frameCount - 1, Math.round(idx / STEP) * STEP);
     loadFrame(idx);
-    loadFrame(idx + 1);
+    loadFrame(idx + STEP);
     var drawIdx = nearestLoaded(idx);
     if (drawIdx >= 0) drawFrame(drawIdx);
 
@@ -134,8 +137,9 @@
     scheduleUpdate();
   });
 
-  // Fire every remaining frame request right away (98 small JPEGs, ~4MB
-  // total) rather than trickling them in, so the cache is warm well before
-  // a normal-speed scroll reaches them.
-  for (var i = 1; i < frameCount; i++) loadFrame(i);
+  // Fire the remaining frame requests right away rather than trickling them
+  // in, so the cache is warm well before a normal-speed scroll reaches them.
+  // Phones and data-saver connections fetch every other frame (~2MB instead
+  // of ~4MB); on a small screen the difference in smoothness isn't visible.
+  for (var i = STEP; i < frameCount; i += STEP) loadFrame(i);
 })();
