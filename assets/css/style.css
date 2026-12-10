@@ -420,6 +420,7 @@ ul,ol{color:var(--ink-soft)}
 
 /* Tables (spec/material tables on capability pages) */
 .spec-table{width:100%;border-collapse:collapse;margin-block:var(--sp-5)}
+.spec-table th[scope="row"]{width:34%;vertical-align:top}
 .spec-table th,.spec-table td{text-align:left;padding:.85em 1em;border-bottom:1px solid var(--line);font-size:.92rem}
 .spec-table th{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.06em;font-size:.72rem;color:var(--ink-soft)}
 .section--dark .spec-table th,.section--charcoal .spec-table th{color:rgba(255,255,255,.55)}
