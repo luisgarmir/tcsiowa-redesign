@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#0c1c2a">
 <link rel="icon" href="/tcsiowa-redesign/assets/images/favicon.svg">
-<link rel="stylesheet" href="/tcsiowa-redesign/assets/css/style.css?v=4">
+<link rel="stylesheet" href="/tcsiowa-redesign/assets/css/style.css?v=5">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -126,6 +126,14 @@
           <p class="lede">Customer Service Representatives are available to discuss your application's manufacturing and tolerance requirements. Call us at <a href="tel:+17124765315">712.476.5315</a> or email <a href="mailto:sales@tcsiowa.com">sales@tcsiowa.com</a> with your questions.</p>
           <p>Ready to get a quote? Contact us by e-mail or phone as shown above, or complete the form. A TCS representative will get back to you within 3 business days.</p>
           <p>Need a reference? Give us a call and we can provide you with a list of our many satisfied customers.</p>
+          <h3 style="margin-top:var(--sp-6)">What to include for the fastest quote</h3>
+          <ul>
+            <li>Part drawing (PDF), plus a 3D model (STEP) if you have one</li>
+            <li>Quantity per order and estimated annual volume</li>
+            <li>Material, plus any heat treat, coating or finish specs</li>
+            <li>Critical tolerances and surface finish callouts</li>
+            <li>Target delivery date</li>
+          </ul>
         </div>
         <div class="split-media">
           <div class="photo-panel" style="min-height:260px">
@@ -185,13 +193,13 @@
           <label for="qFiles">File Upload</label>
           <div class="file-drop" tabindex="0" role="button" data-list="quoteFiles">
             <div class="fd-title">Drop your files here or click to browse</div>
-            <div class="fd-sub">Drawings, CAD files, or specs — PDF, STEP, DWG, or similar</div>
-            <input type="file" id="qFiles" name="files" multiple>
+            <div class="fd-sub">Drawings, CAD files, or specs — PDF, STEP, IGES, DWG, DXF, or similar. Up to 5 files, 15 MB total.</div>
+            <input type="file" id="qFiles" name="files" multiple accept=".pdf,.step,.stp,.igs,.iges,.dwg,.dxf,.sldprt,.sldasm,.x_t,.x_b,.stl,.jpg,.jpeg,.png,.tif,.tiff,.doc,.docx,.xls,.xlsx,.csv,.txt,.rtf,.zip">
           </div>
           <ul class="file-list" id="quoteFiles"></ul>
         </div>
         <div class="field full">
-          <p class="form-note">A TCS representative will get back to you within 3 business days.</p>
+          <p class="form-note">A TCS representative will get back to you within 3 business days. Your drawings and files go only to the TCS sales team and are used only to prepare your quote. Need an NDA in place first? Email <a href="mailto:sales@tcsiowa.com">sales@tcsiowa.com</a> before sending files.</p>
         </div>
         <div class="field full">
           <button type="submit" class="btn btn-primary btn-block btn-lg">Submit Quote Request</button>
@@ -275,5 +283,6 @@
 </footer>
 <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 <script src="/tcsiowa-redesign/assets/js/main.js"></script>
+<script src="/tcsiowa-redesign/assets/js/forms.js"></script>
 </body>
 </html>

@@ -1,0 +1,18 @@
+# robots.txt for www.tcsiowa.com
+# Takes effect once the site is served from the domain root.
+
+# Search engines and AI search assistants: welcome everywhere.
+User-agent: *
+Allow: /
+
+# Named so the intent is explicit: these bots power search and answers in
+# Google, Bing/Copilot, ChatGPT search, Perplexity and Claude.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+Allow: /
+
+Sitemap: https://www.tcsiowa.com/sitemap.xml

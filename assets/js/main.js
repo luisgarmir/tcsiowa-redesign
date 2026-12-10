@@ -115,7 +115,12 @@
       Array.prototype.forEach.call(input.files, function (file) {
         var li = document.createElement("li");
         var sizeKb = Math.max(1, Math.round(file.size / 1024));
-        li.innerHTML = "<span>" + file.name + "</span><span>" + sizeKb + " KB</span>";
+        var nameEl = document.createElement("span");
+        var sizeEl = document.createElement("span");
+        nameEl.textContent = file.name;
+        sizeEl.textContent = sizeKb + " KB";
+        li.appendChild(nameEl);
+        li.appendChild(sizeEl);
         list.appendChild(li);
       });
     }
@@ -146,17 +151,6 @@
     });
   });
 
-  /* Form submit -> success state (static-site friendly; wire to a real
-     endpoint/service when this goes live) */
-  document.querySelectorAll("form[data-static-form]").forEach(function (form) {
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var success = document.getElementById(form.getAttribute("data-success-target"));
-      if (success) {
-        form.style.display = "none";
-        success.classList.add("is-visible");
-        success.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    });
-  });
+  /* Form submission is handled by forms.js, which sends each form to the
+     Google Apps Script web app and then shows the success message. */
 })();

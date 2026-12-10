@@ -126,6 +126,7 @@ ul,ol{color:var(--ink-soft)}
 .btn-ghost::after{content:"→";margin-left:.4em;transition:transform .25s var(--ease)}
 .btn-ghost:hover::after{transform:translateX(4px)}
 .btn-lg{padding:1.1em 2.4em;font-size:1rem}
+@media (max-width:379px){.btn-lg{padding:1em 1.4em;font-size:.9rem}}
 .btn-block{width:100%}
 
 /* ---------------------------- Header / Nav ---------------------------- */
@@ -169,6 +170,15 @@ ul,ol{color:var(--ink-soft)}
 .header-ctas .btn{padding:.7em 1.3em;font-size:.78rem}
 .header-ctas .btn-outline{display:none}
 @media (min-width:640px){.header-ctas .btn-outline{display:inline-flex}}
+/* Small phones: keep logo, quote button and menu button inside the screen */
+@media (max-width:479px){
+  .nav-row{gap:var(--sp-3)}
+  .brand{font-size:.95rem;gap:.45em}
+  .brand-mark{width:30px;height:30px}
+  .header-ctas .btn{padding:.6em .85em;font-size:.7rem;letter-spacing:.04em}
+  .nav-toggle{width:40px;height:40px}
+}
+@media (max-width:359px){.header-ctas{display:none}}
 
 .nav-toggle{
   display:grid;place-items:center;width:44px;height:44px;background:none;border:1px solid var(--line-dark);
@@ -264,6 +274,7 @@ ul,ol{color:var(--ink-soft)}
 
 .hero-sub{padding-block:var(--sp-8);background:var(--surface-dark);color:#fff}
 .hero-sub h1{font-size:clamp(2rem,4vw,3.2rem)}
+.hero-sub .lede{color:rgba(255,255,255,.78)}
 .breadcrumb{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:var(--sp-4)}
 .breadcrumb a{color:rgba(255,255,255,.5);text-decoration:none}
 .breadcrumb a:hover{color:#fff}
