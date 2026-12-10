@@ -18,7 +18,7 @@ For each line, tick it if it's still true, write the correct value if it changed
 - [ ] Gear shapers → ________
 - [ ] Milling machines, tapping machines, automatic cutoff machines, automatic horizontal saw → ________
 
-## Forming and secondary equipment (Equipment page)
+## Forming and secondary equipment (Equipment page, not published for now)
 
 - [ ] Cold-form machines: thread, knurl and spline rolling → ________
 - [ ] Flat die machines → ________

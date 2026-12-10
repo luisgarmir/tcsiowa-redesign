@@ -46,5 +46,5 @@ Decision key: **KEEP** (content unchanged, restyled) · **IMPROVE** (same topic,
 ## December 2026 update
 
 - The seven industry pages (`/applications/agriculture/` … `/applications/military-ordnance/`) were merged into `/applications/`, one card per industry with an anchor (`/applications/#agriculture`, etc.). The old industry URLs are small forwarding pages to those anchors.
-- New page: `/equipment/` (pull request #3, pending spec confirmation).
+- `/equipment/` page held back for now; the machine list is not published.
 - The redirect rules now live in `scripts/build.py` (`OLD_TO_NEW`). The production build writes them to `_site/_redirects` for Cloudflare Pages; see `docs/LAUNCH-CHECKLIST.md`.
