@@ -382,6 +382,11 @@ ul,ol{color:var(--ink-soft)}
 .industry-card .body{padding:var(--sp-5);flex:1}
 .industry-card h3{font-size:1.1rem;margin-bottom:.3em}
 .industry-card p{font-size:.9rem;margin-bottom:0}
+.industry-card[id]{scroll-margin-top:96px}
+.industry-card:target{outline:2px solid var(--steel-500);outline-offset:2px}
+.industry-card .industry-processes{margin-top:var(--sp-3);font-size:.82rem;line-height:1.7}
+.industry-card .industry-processes span{font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.06em;font-size:.68rem;color:var(--ink-soft);margin-right:.3em}
+.industry-card .industry-processes a{white-space:nowrap;margin-right:.6em}
 
 /* Stat blocks */
 .stat{padding:var(--sp-5) 0;border-top:1px solid var(--line-dark)}
