@@ -22,3 +22,9 @@ Every factual claim (ISO 9001:2015 registration, certificate number, 32+ integra
 ## Note on paths
 
 This copy has its internal links and asset paths rewritten to `/tcsiowa-redesign/...` to work under GitHub Pages' project-site subpath. The working copy used for local development (with root-relative `/...` paths, suitable for deploying at a domain root) lives outside this repo.
+
+## Scripts
+
+- `python3 scripts/build.py` builds `_site/` for a domain root (www.tcsiowa.com or a Cloudflare Pages preview): rewrites `/tcsiowa-redesign/` paths, adds 301 redirects from the old `.htm` addresses and keeps `*.pages.dev` previews out of search engines. See `docs/LAUNCH-CHECKLIST.md`.
+- `python3 scripts/optimize_images.py [folder]` brings in new photos (optional folder of originals), makes 480/960/1600 px WebP copies and adds `srcset` to every page that uses them. Name a new photo like the stock one it replaces.
+- `apps-script/` holds the Google Apps Script form handler; setup steps are in its README.

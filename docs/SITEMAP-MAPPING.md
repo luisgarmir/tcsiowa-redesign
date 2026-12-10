@@ -42,3 +42,9 @@ Decision key: **KEEP** (content unchanged, restyled) · **IMPROVE** (same topic,
 **Redirects required** (old host must 301 each old URL to its new URL above) so existing bookmarks/backlinks and search rankings aren't lost — in particular `/index.html`, `/capabilities.htm`, `/applications.htm`, `/quality.htm`, `/engineering.htm`, `/about.htm`, `/employment.htm`, `/request-a-quote.htm`, `/sitemap.htm`, `/privacy.htm`, `/terms.htm`. This repo ships the new pages only; the redirect rules themselves need to be added at the hosting/server level (e.g. `.htaccess`, Nginx config, or host redirect rules) when this replaces the live site.
 
 **Why Engineering and Quality stay single pages instead of 4 sub-pages each:** the brief's suggested nav lists 4 sub-items apiece (Engineering / CAD-CAM / Design for Manufacturing / Value Engineering, and Quality System / Inspection / Certifications / Quality Technology), but the source site only has one paragraph of real content for each topic — not enough distinct, non-overlapping material to justify 4 separate pages without padding them with invented specifics. Each is instead built as a single rich page with in-page sections/anchors for those four themes, using only the audited facts.
+
+## December 2026 update
+
+- The seven industry pages (`/applications/agriculture/` … `/applications/military-ordnance/`) were merged into `/applications/`, one card per industry with an anchor (`/applications/#agriculture`, etc.). The old industry URLs are small forwarding pages to those anchors.
+- New page: `/equipment/` (pull request #3, pending spec confirmation).
+- The redirect rules now live in `scripts/build.py` (`OLD_TO_NEW`). The production build writes them to `_site/_redirects` for Cloudflare Pages; see `docs/LAUNCH-CHECKLIST.md`.
