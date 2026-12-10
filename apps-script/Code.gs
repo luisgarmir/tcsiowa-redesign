@@ -87,9 +87,18 @@ function setup() {
     sheet.setName('Submissions');
     sheet.appendRow(['Received', 'Form', 'Name', 'Company', 'Email', 'Phone',
                      'Details', 'Files', 'Emailed to']);
-    sheet.setFrozenRows(1);
     props.setProperty('SHEET_ID', ss.getId());
   }
+
+  // Make the log easy to read (safe to re-run).
+  var log = SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getSheets()[0];
+  log.setFrozenRows(1);
+  log.getRange('A1:I1').setFontWeight('bold').setBackground('#e8eef4');
+  [150, 120, 160, 180, 200, 120, 380, 220, 180].forEach(function (w, i) {
+    log.setColumnWidth(i + 1, w);
+  });
+  log.getRange('A:I').setVerticalAlignment('top');
+  log.getRange('G:G').setWrap(true);
 
   Logger.log('Folder: ' + DriveApp.getFolderById(props.getProperty('FOLDER_ID')).getUrl());
   Logger.log('Log sheet: ' + SpreadsheetApp.openById(props.getProperty('SHEET_ID')).getUrl());
